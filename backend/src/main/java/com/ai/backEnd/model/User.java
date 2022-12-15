@@ -26,7 +26,7 @@ public class User implements Serializable{
 	private UserRole role;
 	@ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "team_id",nullable = false)
-	private Team team_id;
+	private Team team;
 	@Transient
 	MultipartFile file;
 
@@ -133,13 +133,13 @@ public class User implements Serializable{
 	}
 
 
-	public Team getTeam_id() {
-		return team_id;
+	public Team getTeam() {
+		return team;
 	}
 
 
-	public void setTeam_id(Team team_id) {
-		this.team_id = team_id;
+	public void setTeam(Team team) {
+		this.team = team;
 	}
 
 
