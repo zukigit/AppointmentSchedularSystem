@@ -1,3 +1,5 @@
+import { Team } from "./team";
+
 export class User {
     employee_id:string;
     name:string;  
@@ -7,5 +9,4 @@ export class User {
     team_id:string;
     role:string;
     position:string;
-   
 }
