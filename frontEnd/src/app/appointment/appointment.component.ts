@@ -5,6 +5,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Router } from '@angular/router';
+import { FixedScaleAxis } from 'chartist';
 //import { INITIAL_EVENTS, createEventId } from './event-utils';
 
 @Component({
@@ -14,6 +15,7 @@ import { Router } from '@angular/router';
 })
 export class AppointmentComponent implements OnInit  {
   startDate = new Date()
+
     constructor(private changeDetector: ChangeDetectorRef,private router:Router) {
       this.header = {
         left: 'today prev,next',
@@ -24,6 +26,7 @@ export class AppointmentComponent implements OnInit  {
   header: any;
   calendarVisible = true;
   
+  
     @ViewChild('calendar', { static: true }) calendar: ElementRef<any>;
   name = 'Angular ' + VERSION.major;
 
@@ -32,19 +35,22 @@ export class AppointmentComponent implements OnInit  {
 
     var calendar = new Calendar(calendarEl, {
       initialView: 'timeGridDay',
-      // initialDate: '2020-06-07',
-      plugins: [dayGridPlugin, timeGridPlugin],
-      // views: {
-      //     timeGridDay:{
-      //       type: 'timeGridDay',
-      //         select: this.handleDateSelect.bind(this),
-      //     }
-      // },
+      plugins: [timeGridPlugin],
+      views: {
+          timeGridDay:{
+            type: 'timeGridDay',
+            allDaySlot: false,
+            slotMinTime: "07:00:00",
+            slotMaxTime: "20:00:00",
+            contentHeight: 550,
+          }
+      },
       
       events: [
         {
           title: 'Meeting',
-          start: this.startDate,
+          start: '2023-01-10T10:10:00',
+          end: '2023-01-10T11:30:00',
         },
       ],
     });
@@ -52,13 +58,11 @@ export class AppointmentComponent implements OnInit  {
     calendar.render();
   }
   handleDateSelect(selectInfo: DateSelectArg) {
-    
+  }
 
-    }
-
-    goToApp() {
-      this.router.navigate(['app-register'])
-    }
+  goToApp() {
+    this.router.navigate(['app-register'])
+  }
     
 }
 
