@@ -129,15 +129,13 @@
                 </thead>
 
                 <tbody>
-                  <tr>
-                    <td>Fhhhf</td>
-                  </tr>
-                  <tr *ngFor="let e of res.employee">
-                  <td >{{e.employee_id}} </td>
-                    <td>{{e.file}}</td>
+                  
+                  <tr *ngFor="let x of HEROES">
+                  <td >{{x.name}}</td>
+                    <!-- <td>{{e.file}}</td>
                     <td >{{e.name}}</td>
                     <td>{{e.team.department.department_name}}</td>
-                    <td>{{e.team.team_name}}</td>
+                    <td>{{e.team.team_name}}</td> -->
                   </tr>
 
                 </tbody>
