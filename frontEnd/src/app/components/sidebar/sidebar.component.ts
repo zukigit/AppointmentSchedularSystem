@@ -35,6 +35,6 @@ export class SidebarComponent implements OnInit {
       return true;
   };
   goToAppRegister() {
-    this.router.navigate(['/app-register'])
+    this.router.navigate(['/admin/app-register'])
   }
 }
