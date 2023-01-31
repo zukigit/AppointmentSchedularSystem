@@ -96,6 +96,7 @@ export class UpdateAppComponent implements OnInit {
   schedules: Schdule[] = [];
   teamId: string;
   departmentId: string;
+  date:string;
   format: any = { add: 'Add Selected Member', remove: 'Remove Selected Member', all: 'Select All', none: 'Unselect All', direction: 'right-to-left', draggable: true, locale: undefined };
 
   constructor(private userServices: UserService, private route: ActivatedRoute, private datePipe: DatePipe, private appService: AppointmentService, private router: Router,) { }
@@ -103,10 +104,10 @@ export class UpdateAppComponent implements OnInit {
   ngOnInit(): void {
 
     this.id = this.route.snapshot.params['id'];
-      this.getAppDetails();
-    setTimeout(() => {
-      
-    }, 1500);
+    this.route.queryParams.subscribe(params => {
+      this.date = JSON.parse(params.data);
+    });
+    this.getAppDetails();
     this.populateList();
     this.department = this.userServices.getDepartment().subscribe(data => this.department = data);
     // this.alreadyIn();
@@ -222,8 +223,17 @@ export class UpdateAppComponent implements OnInit {
 
     this.appService.updateApp(this.app).subscribe(
       data => {
-        this.getAppDetails()
-        alert("update success")
+        if(this.files.length != 0) {
+          this.uploadFiles(this.app.appointment_id);
+        } else {
+          this.router.navigate(['admin/appointment_detail_view', this.id], { queryParams: { data: JSON.stringify(this.date)}}).then (() => window.location.reload()),10000
+          Swal.fire({  
+            icon: 'success',  
+            title: 'Successfully Updated',  
+            text: 'Your appointment is successfully updated',   
+          });
+        }
+        // this.router.navigate(['/admin/appointment_detail_view', id], { queryParams: { data: JSON.stringify(start)}});
       }, error => console.log("error update")
 
     )
@@ -241,25 +251,40 @@ export class UpdateAppComponent implements OnInit {
       if (checkFiles[i].size > sizeLimit) {
         // Display error message to user
         console.log("File too large: " + checkFiles[i].name);
-        alert('File size should be less than 5MB!!');
+        // alert('File size should be less than 5MB!!');
+        Swal.fire({  
+          icon: 'warning',  
+          title: 'Please. Check File Size',  
+          text: 'File size should be less than 5MB!!',   
+        })
       } else {
         this.files.push(checkFiles[i]);
       }
     }
   }
 
-  uploadFiles(appointmentId: any) {
+  uploadFiles(appointmentId:any) {
     const formdata = new FormData();
     formdata.append("appointmentId", appointmentId);
-    for (let i = 0; i < this.files.length; i++) {
+    for(let i = 0; i < this.files.length; i++) {
       formdata.append("files", this.files[i]);
     }
     this.appService.uploadFiles(formdata).subscribe(
-      data => {
-        // Swal.fire('Added Appointment!!', 'Appointment Added Succesfully!', 'success');
+      data=>{
+        this.router.navigate(['admin/appointment_detail_view', this.id], { queryParams: { data: JSON.stringify(this.date)}}).then (() => window.location.reload()),10000
+        Swal.fire({  
+          icon: 'success',  
+          title: 'Successfully Updated',  
+          text: 'Your appointment is successfully updated',   
+        });
       },
-      error => {
-        Swal.fire('Failed!!', 'Appointment Added Was Failed!', 'fail');
+      error=>{
+        //Swal.fire('Failed!!', 'Appointment Added Was Failed!', 'fail');
+        Swal.fire({  
+          icon: 'error',  
+          title: 'Failed ',  
+          text: 'Appointment Added Was Failed!',   
+        })
       }
     );
   }
