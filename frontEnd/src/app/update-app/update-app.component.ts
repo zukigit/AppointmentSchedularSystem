@@ -230,6 +230,7 @@ export class UpdateAppComponent implements OnInit {
           text: 'Your appointment is successfully updated',   
         });
         // this.router.navigate(['/admin/appointment_detail_view', id], { queryParams: { data: JSON.stringify(start)}});
+        this.router.navigate(['admin/appointment_detail_view', this.id])
       }, error => console.log("error update")
 
     )
